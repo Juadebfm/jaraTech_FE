@@ -1,0 +1,90 @@
+diff --git a/src/pages/Dashboard.tsx b/src/pages/Dashboard.tsx
+index 93800b0..051f8fe 100644
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -209,24 +209,27 @@ export default function Dashboard() {
+       return sum + price;
+     }, 0);
+ 
+-    return {
+-      total: bookings.length,
+-      confirmed: confirmed.length,
+-      completed: completed.length,
+-      cancelled: cancelled.length,
+-      pending: pending.length,
+-      upcoming: upcoming.length,
+-      todays: todays.length,
+-      todaysConfirmed: todaysConfirmed.length,
+-      todaysCompleted: todaysCompleted.length,
+-      todaysPending: todaysPending.length,
+-      monthlyCompleted: monthlyCompleted.length,
+-      monthlyValue,
+-    };
+-  }, [bookings, servicePriceIndex]);
+-
+-  const averageBookingValue =
+-    bookingMetrics.total > 0 ? bookingValueTotal / bookingMetrics.total : 0;
++    return {
++      total: bookings.length,
++      confirmed: confirmed.length,
++      completed: completed.length,
++      cancelled: cancelled.length,
++      pending: pending.length,
++      upcoming: upcoming.length,
++      todays: todays.length,
++      todaysConfirmed: todaysConfirmed.length,
++      todaysCompleted: todaysCompleted.length,
++      todaysPending: todaysPending.length,
++      monthlyCompleted: monthlyCompleted.length,
++      monthlyValue,
++      revenueCount: confirmed.length + completed.length,
++    };
++  }, [bookings, servicePriceIndex]);
++
++  const averageBookingValue =
++    bookingMetrics.revenueCount > 0
++      ? bookingValueTotal / bookingMetrics.revenueCount
++      : 0;
+ 
+   const activeItems = items.filter((item) => item.active);
+   const activeWarehouses = warehouses.filter((warehouse) => warehouse.active);
+@@ -246,12 +249,13 @@ export default function Dashboard() {
+     upcomingBookings: bookingMetrics.upcoming,
+     todaysBookings: bookingMetrics.todays,
+     todaysConfirmed: bookingMetrics.todaysConfirmed,
+-    todaysCompleted: bookingMetrics.todaysCompleted,
+-    todaysPending: bookingMetrics.todaysPending,
+-    bookingValue: bookingValueTotal,
+-    averageBookingValue,
+-    monthlyCompleted: bookingMetrics.monthlyCompleted,
+-    monthlyBookingValue: bookingMetrics.monthlyValue,
++    todaysCompleted: bookingMetrics.todaysCompleted,
++    todaysPending: bookingMetrics.todaysPending,
++    bookingValue: bookingValueTotal,
++    averageBookingValue,
++    monthlyCompleted: bookingMetrics.monthlyCompleted,
++    monthlyBookingValue: bookingMetrics.monthlyValue,
++    revenueBookings: bookingMetrics.revenueCount,
+     inventoryValue,
+     averageItemCost,
+     totalWarehouses: activeWarehouses.length,
+@@ -404,12 +408,12 @@ export default function Dashboard() {
+             <p className="text-3xl font-semibold text-foreground">
+               {formatCurrency.format(stats.bookingValue)}
+             </p>
+-            <p className="text-sm text-muted-foreground">
+-              Avg. per booking{" "}
+-              {stats.totalBookings > 0
+-                ? formatCurrency.format(Math.round(stats.averageBookingValue))
+-                : "N/A"}
+-            </p>
++            <p className="text-sm text-muted-foreground">
++              Avg. per booking{" "}
++              {stats.revenueBookings > 0
++                ? formatCurrency.format(Math.round(stats.averageBookingValue))
++                : "N/A"}
++            </p>
+           </CardContent>
+         </Card>
+ 
+

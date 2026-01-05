@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-app: 261 73% 97%;
+    --bg-card: 0 0% 100%;
+    --border-soft: 264 35% 86%;
+
+    --text-strong: 259 67% 16%;
+    --text: 259 29% 28%;
+    --text-muted: 259 20% 50%;
+
+    /* legacy brand-accent tokens repurposed to primary palette to remove violet remnants */
+    --brand-accent: 150 61% 33%; /* same as --primary */
+    --brand-accent-tint: 150 60% 92%;
+    --brand-highlight: 150 70% 45%;
+
+    --success: 151 78% 42%;
+    --success-tint: 150 68% 86%;
+    --danger: 347 79% 55%;
+    --danger-tint: 347 88% 89%;
+    --warning: 39 95% 62%;
+    --warning-tint: 39 92% 84%;
+    --info: 209 84% 56%;
+    --info-tint: 209 82% 86%;
+
+    --hover: hsla(var(--primary) / 0.06);
+    --active-pill: 283 85% 92%;
+    --focus-outline: rgba(154, 60, 237, 0.35);
+    /* Palette based on attached image (greens primary, navy secondary, neutrals) */
+    /* Reference swatches (hex approximations):
+         primary-green: #1F8A5F => 150 61% 33%
+         primary-green-90 (light): #E9F7EF => 150 60% 94%
+         navy-dark: #0B2132 => 205 78% 9%
+         neutral-100: #FFFFFF => 0 0% 100%
+         neutral-200: #F5F6F7 => 210 8% 96%
+         hairline: #E5E7EB => 220 8% 91%
+         accent-orange: #C94A0A => 18 80% 41%
+      */
+
+    /* Core page tokens */
+    --background: 0 0% 100%; /* white */
+    --foreground: 220 40% 11%; /* charcoal for primary text */
+
+    --card: 0 0% 100%; /* card surface (white) */
+    --card-foreground: 220 40% 11%;
+
+    --popover: 210 8% 96%; /* very light surface */
+    --popover-foreground: 220 40% 11%;
+
+    /* Primary (green) */
+    --primary: 150 61% 33%; /* primary green */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 150 70% 45%;
+    --primary-hover: 150 61% 28%;
+
+    /* Secondary (navy) */
+    --secondary: 205 78% 9%; /* deep navy */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted / supportive text (slate) */
+    --muted: 215 16% 45%;
+    --muted-foreground: 220 40% 11%;
+
+    /* Accent (warning/cta accent) */
+    --accent: 18 80% 41%; /* orange accent */
+    --accent-foreground: 0 0% 100%;
+
+    /* Pill / tab selected/unselected */
+    --pill-selected: 150 61% 28%; /* darker green */
+    --pill-selected-foreground: 0 0% 100%;
+    --pill-unselected: 150 60% 94%; /* very light green */
+    --pill-unselected-foreground: 220 40% 11%;
+
+    /* FAQ band */
+    --faq-background: 205 78% 9%; /* navy dark */
+    --faq-primary-text: 0 0% 100%;
+    --faq-question-text: 150 61% 94%; /* light green-ish for emphasis */
+    --faq-row-separator: 205 78% 18%;
+
+    /* Footer / download strip */
+    --download-strip-bg: 0 0% 100%;
+    --download-strip-text: 220 40% 11%;
+    --icon-accent: 220 7% 48%;
+
+    /* Misc */
+    --hairline: 220 8% 91%;
+    --offwhite-surface: 210 8% 96%;
+    --bottom-bar-bg: 220 7% 98%;
+
+    --success: 150 60% 38%;
+    --success-foreground: 0 0% 100%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 220 8% 91%;
+    --input: 210 8% 96%;
+    --ring: 150 61% 33%;
+
+    --radius: 0.5rem;
+
+    /* Font stack */
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol";
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 100%; /* white */
+    --sidebar-foreground: 220 40% 11%;
+    --sidebar-primary: 150 61% 33%; /* use primary green for strong actions */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 60% 94%; /* pale green */
+    --sidebar-accent-foreground: 220 40% 11%;
+    --sidebar-border: 220 8% 91%;
+    --sidebar-ring: 205 78% 9%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--pill-selected))
+    );
+    --gradient-card: linear-gradient(
+      180deg,
+      hsl(var(--pill-unselected) / 0.9),
+      hsl(var(--offwhite-surface))
+    );
+    --gradient-accent: linear-gradient(
+      90deg,
+      hsl(var(--pill-unselected)),
+      hsl(var(--pill-selected))
+    );
+
+    /* Shadows */
+    --shadow-elegant: 0 6px 26px -6px rgba(15, 23, 42, 0.06),
+      0 2px 6px rgba(15, 23, 42, 0.04);
+    --shadow-luxury: 0 12px 48px -12px rgba(15, 23, 42, 0.08),
+      0 4px 12px rgba(15, 23, 42, 0.05);
+    --shadow-glow: 0 0 36px rgba(31, 138, 95, 0.1);
+
+    --transition-luxury: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-luxury-fadeIn {
+    animation: luxuryFadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animate-luxury-slideUp {
+    animation: luxurySlideUp 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@keyframes luxuryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes luxurySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .bg-gradient-card {
+    background-image: linear-gradient(
+      140deg,
+      hsl(var(--brand-accent-tint) / 0.85),
+      hsl(var(--bg-card) / 0.96)
+    ) !important;
+    background-color: transparent !important;
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .bg-gradient-hero {
+    background-image: linear-gradient(
+      120deg,
+      hsl(var(--primary)),
+      hsl(var(--pill-selected))
+    ) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .bg-gradient-hero:hover {
+    background-image: linear-gradient(
+      120deg,
+      hsl(var(--primary-hover)),
+      hsl(var(--pill-selected))
+    ) !important;
+  }
+
+  .border-hairline {
+    border-color: hsl(var(--border-soft));
+  }
+
+  .text-charcoal {
+    color: hsl(var(--text-strong));
+  }
+
+  .text-slate {
+    color: hsl(var(--text-muted));
+  }
+}
